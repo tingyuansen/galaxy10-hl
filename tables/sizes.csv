@@ -1,0 +1,16 @@
+system,fitted_values
+size_16,400
+size_32,624
+size_64,1072
+size_128,1968
+classifier,3760
+more_examples,11440
+more_features,4296340
+more_targets,61000000
+full_design,65522469
+gz_evo_nano,14950000
+gz_evo_base,87570000
+gz_evo_large,196230000
+aion_base,129600000
+aion_large,347900000
+aion_xl,1259000000

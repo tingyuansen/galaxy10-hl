@@ -1,0 +1,9 @@
+# The versions that gave the results. Matplotlib is for the figures. The packages after it are for the data and probes.
+numpy==2.3.5
+scipy==1.16.3
+opencv-python==4.13.0.92
+matplotlib==3.10.6
+h5py==3.14.0
+pyarrow==21.0.0
+scikit-learn==1.8.0
+threadpoolctl==3.5.0
