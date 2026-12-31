@@ -23,6 +23,8 @@ vote fractions and ten class probabilities locally. Use **Live feed** to see
 the measurements change, or select a feature and set it to its training mean
 to see how the predictions respond.
 
+https://github.com/user-attachments/assets/2bf1452b-297b-4b28-9244-0fa10b784a19
+
 The [Rust implementation](rust/) runs the fiducial model natively and in
 WebAssembly with no third-party crates. It uses the same fitted vote model
 and a fixed draw of 32 training labels. Both builds selected the same top
@@ -155,9 +157,9 @@ The test compares the five versions with stored predictions of the project.
 
 The code has the [MIT licence](LICENSE). The files `figures/*.npz` contain
 galaxy images under the licences of their sources, which are CC BY 4.0 for
-Galaxy10 DECaLS and CC BY-NC-SA 4.0 for GZ Evo. The six sample cutouts in
-the Rust project and the web atlas are from Galaxy10 DECaLS, Henry Leung
-et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Galaxy10 DECaLS and CC BY-NC-SA 4.0 for GZ Evo. The atlas and its recording show six
+rotated and scaled cutouts from Galaxy10 DECaLS by Henry Leung et al.,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Rethink Sans](rust/web/fonts/rethink-LICENSE.txt) is bundled under the SIL Open Font License.
 
 ## Citation
