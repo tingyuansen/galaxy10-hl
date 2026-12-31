@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Galaxy10 · Morphology Atlas</title>
+<style>/*STYLE*/</style>
+<body>
+<header>
+ <div class="shell mast">
+  <h1>Galaxy<span>10</span><i>.</i></h1><div class="brand">Morphology Atlas</div>
+  <div class="gallery" id="gallery"></div>
+  <div class="actions"><button id="auto">Live feed</button><button id="replay">Replay views</button></div>
+  <div class="spacer"></div>
+  <span class="status" id="status" role="status">Starting Rust…</span>
+  <button id="how">Method</button>
+  <button class="primary" id="open" aria-label="Open image"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M10 13V3m-4 4 4-4 4 4M3 12v5h14v-5"/></svg><span>Open image</span></button>
+  <input id="file" type="file" accept="image/*" hidden>
+ </div>
+</header>
+<main class="shell">
+ <div id="message" role="alert" hidden></div>
+ <div class="panels">
+  <section class="panel">
+   <h2><b>01</b> Image <em id="rowname">DECaLS</em></h2>
+   <div class="pad">
+    <div class="row subhead"><select aria-label="Image view" id="view"><option>Original</option><option>+22.5° · ×0.88</option><option>−22.5° · mirrored</option></select><label class="check"><input type="checkbox" id="ellipse" checked> Ellipse</label></div>
+    <div class="mainmap" id="drop"><canvas id="large" title="Drag the original to test centering. Drop an image to replace it." width="512" height="512" aria-label="Galaxy and fitted ellipse"></canvas><span id="mapname"></span></div>
+    <div id="legend" hidden></div>
+    <div id="maps"></div>
+    <div id="geom" class="mono"></div>
+    <div class="row adjust"><h3>Adjustments</h3><button class="link" id="reset">Reset</button></div>
+    <label class="range">Rotation<input type="range" min="-180" max="180" step="1" value="0" id="rotate"><output id="degrees">0°</output></label>
+    <label class="range">Zoom<input type="range" min="65" max="160" value="100" id="zoom"><output id="mag">1.00×</output></label>
+   </div>
+  </section>
+  <section class="panel">
+   <h2><b>02</b> Features <em>256</em></h2>
+   <div class="pad">
+    <div class="row subhead"><span id="featureName" class="tag"></span><button id="browse" class="link">Expand ↗</button></div>
+    <div id="matrix" aria-label="Feature measurements by family"><canvas id="tiles" width="896" height="896"></canvas></div>
+    <div id="scale" class="scale"><span>Below mean</span><i></i><span>Above mean</span></div>
+    <div id="feature">
+     <div class="row"><span class="tag" id="tag"></span><span class="rank" id="rank"></span></div>
+     <div class="pair"><button id="zoomFeature" aria-label="Enlarge selected feature"><canvas id="detail" width="112" height="112"></canvas></button><div id="description"></div></div>
+     <div class="triples" id="values"></div>
+    </div>
+    <div class="effect" id="effect">
+     <label class="check"><input id="mute" type="checkbox"> Set to training mean</label>
+     <div id="impact" class="note" hidden></div>
+    </div>
+   </div>
+  </section>
+  <section class="panel">
+   <h2><b>03</b> Votes <em>16</em></h2>
+   <div class="pad">
+    <div id="votes" aria-label="Predicted votes. Red dots mark the selected class path"></div>
+   </div>
+  </section>
+  <section class="panel">
+   <h2><b>04</b> Classes <em>10</em></h2>
+   <div class="pad">
+    <div class="winner"><div class="eyebrow" id="bestlabel">Most likely</div><div class="row"><strong id="winner"></strong><strong class="mono" id="chance"></strong></div></div>
+    <div id="classes"></div>
+    <div class="line"></div>
+    <div class="row"><h3 id="pathname">Decision path</h3><button class="link" id="follow">Follow top</button></div>
+    <div id="path"></div>
+    <button class="wide" id="tree">Decision tree ↗</button>
+   </div>
+  </section>
+ </div>
+
+ <footer><span id="footTitle">Galaxy10 DECaLS</span><div class="viewprogress"><span id="progress">Three views</span><div id="steps"><i></i><i></i><i></i></div></div><span id="time" class="mono"></span><button class="link" id="download">Export measurements ↓</button></footer>
+</main>
+<dialog id="modal"><div class="modalbar"><h2 id="title"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="content"></div></dialog>
+<script id="payload" type="application/json">DATA_JSON</script>
+<script>/*APP*/</script>
+</body></html>

@@ -15,6 +15,20 @@ foundation models.
 | 2. Votes | Converts the features to 16 Galaxy Zoo vote fractions with a Gaussian process (GP) and 256 example galaxies. The fit uses 226,515 galaxies of Galaxy Zoo DESI. |
 | 3. Classes | Answers nine questions that lead to the ten classes. Only this layer reads the labelled galaxies. |
 
+## Interactive atlas
+
+[Open Galaxy10](https://tingyuansen.github.io/galaxy10-hl/) to try six galaxies
+or a centered image of your own. The browser computes the 256 features, 16
+vote fractions and ten class probabilities locally. Use **Live feed** to see
+the measurements change, or select a feature and set it to its training mean
+to see how the predictions respond.
+
+The [Rust implementation](rust/) runs the fiducial model natively and in
+WebAssembly with no third-party crates. It uses the same fitted vote model
+and a fixed draw of 32 training labels. Both builds selected the same top
+class as Python for all 2,068 held-out images.
+[Build instructions, timings and numerical differences](rust/README.md).
+
 ## Use
 
 [galaxy10/page.py](galaxy10/page.py) is the complete classifier, as Appendix A
@@ -141,7 +155,10 @@ The test compares the five versions with stored predictions of the project.
 
 The code has the [MIT licence](LICENSE). The files `figures/*.npz` contain
 galaxy images under the licences of their sources, which are CC BY 4.0 for
-Galaxy10 DECaLS and CC BY-NC-SA 4.0 for GZ Evo.
+Galaxy10 DECaLS and CC BY-NC-SA 4.0 for GZ Evo. The six sample cutouts in
+the Rust project and the web atlas are from Galaxy10 DECaLS, Henry Leung
+et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Rethink Sans](rust/web/fonts/rethink-LICENSE.txt) is bundled under the SIL Open Font License.
 
 ## Citation
 
